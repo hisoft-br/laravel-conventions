@@ -130,9 +130,13 @@ cp -r resources/claude/agents/ .claude/agents/
 cp -r resources/claude/skills/ .claude/skills/
 ```
 
-### Cursor / Outras IDEs
+### Cursor
 
-Adapte os arquivos para o formato de regras da IDE. A lógica e o fluxo são os mesmos — o que muda é onde os arquivos ficam e como são invocados.
+A versão Hisoft para **Cursor** vive em `resources/cursor/`: regras de convenção (`.mdc`), overview RPI (`rpi.mdc`) e **skills nativos** em `skills/*/SKILL.md` (instalados em `.cursor/skills/` via `php artisan hisoft:cursor --rpi`). Documentação: [resources/cursor/README.md](../cursor/README.md).
+
+### Outras IDEs
+
+Adapte os arquivos para o formato de regras da IDE. A lógica e o fluxo são os mesmos que no Claude — o que muda é onde os arquivos ficam e como são invocados.
 
 ---
 

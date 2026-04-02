@@ -1,0 +1,47 @@
+---
+description: Hisoft RPI workflow overview (Research, Plan, Implement)
+alwaysApply: true
+---
+
+# Hisoft RPI (Research → Plan → Implement)
+
+Este projeto pode usar o fluxo **RPI** para mudanças complexas: trocar velocidade por clareza, previsibilidade e correção. Referência: [HumanLayer/Goose RPI](https://block.github.io/goose/docs/tutorials/rpi/).
+
+## Fases — Cursor Skills
+
+Cada fase é um **skill** em `.cursor/skills/<nome>/SKILL.md`, carregado automaticamente pelo Cursor.
+
+- No chat, use **`/brainstorm`**, **`/research`**, **`/plan`**, **`/iterate`**, **`/implement`**, **`/investigate`** (equivalente ao Claude CLI).
+- Também pode adicionar o skill como contexto com **`@`** (ex.: `@brainstorm`).
+
+| Fase | Comando | Quando usar |
+|------|---------|-------------|
+| Brainstorm | `/brainstorm` | Explorar ideia, abordagens e evidências antes de pesquisar |
+| Research | `/research` | Especificação técnica profunda após brainstorm |
+| Plan | `/plan` | Tarefas atômicas antes de codar |
+| Iterate | `/iterate` | Ajustes cirúrgicos em um plano existente |
+| Implement | `/implement` | Executar o plano mecanicamente |
+| Investigate | `/investigate` | Diagnóstico estruturado de bugs (fluxo paralelo) |
+
+### Templates (por skill)
+
+- `.cursor/skills/brainstorm/templates/brainstorm-document.md`
+- `.cursor/skills/research/templates/research-document.md`
+- `.cursor/skills/plan/templates/plan-document.md`
+
+## Artefatos
+
+Salve saídas em `docs/rpi/`:
+
+- `docs/rpi/brainstorm/`
+- `docs/rpi/research/`
+- `docs/rpi/plan/`
+- `docs/rpi/investigate/`
+
+## Convenções Hisoft
+
+Antes de gerar código, consulte `.ai/upstream/*` e `.ai/local/overrides.md` (prioridade local). Veja também `AGENTS.md` na raiz do projeto.
+
+## Dica
+
+Para trabalhos triviais ou um único arquivo, não é necessário RPI. Para refactors, migrações e features multi-arquivo, sugira ao usuário usar os skills na ordem adequada.

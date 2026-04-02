@@ -19,7 +19,7 @@ use Illuminate\Support\ServiceProvider;
  * - Inertia: `php artisan vendor:publish --tag=hisoft-inertia`
  *
  * Optionally, for IDE integration:
- * - `php artisan hisoft:cursor` (Cursor IDE)
+ * - `php artisan hisoft:cursor` (Cursor IDE; optional `--rpi` for RPI workflow rules)
  * - `php artisan hisoft:copilot` (GitHub Copilot)
  *
  * @package Hisoft\Conventions

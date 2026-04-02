@@ -61,6 +61,7 @@ it('installs cursor rules file for inertia projects', function (): void {
 it('prompts for project type when no option is provided', function (): void {
     $this->artisan('hisoft:cursor')
         ->expectsChoice('What type of project is this?', 'api', ['api' => 'API (PHP only)', 'inertia' => 'Inertia (PHP + Vue/React)'])
+        ->expectsConfirmation('Install RPI workflow (overview rule + Cursor skills under .cursor/skills/)?', 'no')
         ->assertSuccessful();
 
     expect(base_path('.cursor/rules/hisoft.mdc'))->toBeFile();
@@ -117,4 +118,79 @@ it('creates cursor rules directory if not exists', function (): void {
 
     expect(base_path('.cursor/rules'))->toBeDirectory();
     expect(base_path('.cursor/rules/hisoft.mdc'))->toBeFile();
+});
+
+it('installs rpi overview and skills with rpi flag only', function (): void {
+    Artisan::call('hisoft:cursor', ['--rpi' => true]);
+
+    expect(base_path('.cursor/rules/hisoft.mdc'))->not->toBeFile();
+
+    expect(base_path('.cursor/rules/rpi.mdc'))->toBeFile();
+
+    expect(base_path('.cursor/skills/brainstorm/SKILL.md'))->toBeFile();
+    expect(base_path('.cursor/skills/research/SKILL.md'))->toBeFile();
+    expect(base_path('.cursor/skills/plan/SKILL.md'))->toBeFile();
+    expect(base_path('.cursor/skills/iterate/SKILL.md'))->toBeFile();
+    expect(base_path('.cursor/skills/implement/SKILL.md'))->toBeFile();
+    expect(base_path('.cursor/skills/investigate/SKILL.md'))->toBeFile();
+
+    expect(base_path('.cursor/skills/brainstorm/templates/brainstorm-document.md'))->toBeFile();
+    expect(base_path('.cursor/skills/plan/templates/plan-document.md'))->toBeFile();
+    expect(base_path('.cursor/skills/research/templates/research-document.md'))->toBeFile();
+
+    $brainstormSkill = File::get(base_path('.cursor/skills/brainstorm/SKILL.md'));
+    expect($brainstormSkill)->toContain('name: brainstorm');
+
+    $rpiContent = File::get(base_path('.cursor/rules/rpi.mdc'));
+    expect($rpiContent)->toContain('docs/rpi/');
+    expect($rpiContent)->toContain('/brainstorm');
+});
+
+it('installs convention and rpi with api and rpi flags', function (): void {
+    Artisan::call('hisoft:cursor', ['--api' => true, '--rpi' => true]);
+
+    expect(base_path('.cursor/rules/hisoft.mdc'))->toBeFile();
+    expect(base_path('.cursor/rules/rpi.mdc'))->toBeFile();
+    expect(base_path('.cursor/skills/plan/templates/plan-document.md'))->toBeFile();
+});
+
+it('fails in non interactive mode without options', function (): void {
+    $this->artisan('hisoft:cursor', ['--no-interaction' => true])
+        ->assertFailed();
+});
+
+it('does not overwrite rpi files without force flag', function (): void {
+    Artisan::call('hisoft:cursor', ['--rpi' => true]);
+
+    $targetPath = base_path('.cursor/rules/rpi.mdc');
+    $customContent = "---\ndescription: custom\n---\n";
+    File::put($targetPath, $customContent);
+
+    $this->artisan('hisoft:cursor', ['--rpi' => true])
+        ->expectsConfirmation('RPI Cursor rule or skills already exist. Overwrite?', 'no')
+        ->assertSuccessful();
+
+    expect(File::get($targetPath))->toBe($customContent);
+});
+
+it('overwrites rpi files with force flag', function (): void {
+    Artisan::call('hisoft:cursor', ['--rpi' => true]);
+
+    $targetPath = base_path('.cursor/rules/rpi.mdc');
+    File::put($targetPath, "---\ndescription: custom\n---\n");
+
+    Artisan::call('hisoft:cursor', ['--rpi' => true, '--force' => true]);
+
+    $content = File::get($targetPath);
+    expect($content)->toContain('Hisoft RPI');
+    expect($content)->not->toContain('description: custom');
+});
+
+it('creates skills directory when installing rpi', function (): void {
+    expect(base_path('.cursor/skills'))->not->toBeDirectory();
+
+    Artisan::call('hisoft:cursor', ['--rpi' => true]);
+
+    expect(base_path('.cursor/skills'))->toBeDirectory();
+    expect(base_path('.cursor/skills/brainstorm'))->toBeDirectory();
 });
